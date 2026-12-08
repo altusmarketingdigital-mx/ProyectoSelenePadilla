@@ -1,0 +1,14 @@
+# Backups & archives
+*.wpress
+*.zip
+*.tar.gz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & cache
+*.log
+litespeed/debug/
+upgrade/
