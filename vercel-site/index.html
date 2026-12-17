@@ -4,12 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Selene Padilla — Suplementación Natural y Bienestar Botánico</title>
-<meta name="description" content="Suplementos botánicos originales a base de raíz de tejocote, espirulina y moringa en México. Envío gratis en Chihuahua capital y envíos a todo México.">
+<meta name="description" content="Tienda oficial de Selene Padilla: suplementos botánicos originales a base de raíz de tejocote, espirulina y moringa en México. Entrega al día siguiente en Chihuahua capital y envíos a todo México.">
+<link rel="canonical" href="https://selenepadilla.online/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://selenepadilla.online/">
+<meta property="og:site_name" content="Selene Padilla — Bienestar Botánico">
 <meta property="og:title" content="Selene Padilla — Suplementación Natural y Bienestar Botánico">
-<meta property="og:description" content="Fórmulas botánicas originales a base de raíz de tejocote, espirulina y moringa diseñadas para acompañarte con vitalidad y equilibrio.">
-<meta property="og:image" content="images/hero-elv-plus.jpeg">
+<meta property="og:description" content="Fórmulas botánicas originales a base de raíz de tejocote, espirulina y moringa. Entrega local en Chihuahua capital y envíos seguros a todo México.">
+<meta property="og:image" content="https://selenepadilla.online/images/hero-elv-plus.webp">
 <meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Selene Padilla — Suplementación Natural y Bienestar Botánico">
+<meta name="twitter:description" content="Suplementos botánicos originales con entrega local en Chihuahua capital y envíos a todo México.">
+<meta name="twitter:image" content="https://selenepadilla.online/images/hero-elv-plus.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +25,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Selene Padilla",
+  "url": "https://selenepadilla.online",
   "description": "Suplementación natural a base de raíz de tejocote y fórmulas botánicas en México.",
   "sameAs": [
     "https://www.facebook.com/share/1CMiK9CV6m/?mibextid=wwXIfr",
@@ -577,27 +585,50 @@
     color: #9EB5AB;
   }
 
-  /* ================== FLOATING WHATSAPP ================== */
+  /* ================== FLOATING WHATSAPP (COORDINADO CON TIDIO) ================== */
   .sp-wa-float {
     position: fixed;
-    right: 22px;
-    bottom: 22px;
+    right: 20px;
+    bottom: 92px;
     z-index: 600;
     background: var(--emerald);
     color: var(--white);
     border: 1.5px solid var(--gold);
     border-radius: 999px;
-    padding: 11px 18px;
+    padding: 10px 16px;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 14px 32px rgba(17, 56, 44, 0.35);
+    box-shadow: 0 12px 28px rgba(17, 56, 44, 0.32);
     transition: transform 0.2s;
   }
   .sp-wa-float:hover { background: var(--emerald-mid); transform: translateY(-2px); }
+
+  .sp-cp-box {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .sp-cp-row { display: flex; gap: 8px; align-items: center; }
+  .sp-cp-input {
+    flex: 1;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .sp-cp-status { font-size: 12px; margin-top: 7px; line-height: 1.4; color: var(--muted); }
+  .sp-cp-status.is-local { color: var(--emerald); font-weight: 600; }
+  .sp-cp-status.is-national { color: #1C4E3E; }
 
   /* ================== CART DRAWER & MODALS ================== */
   .sp-backdrop {
@@ -662,15 +693,16 @@
   }
 
   @media (max-width: 720px) {
+    .sp-announcement { font-size: 11.5px; padding: 7px 12px; }
     .sp-nav, .sp-hide-mobile { display: none; }
     .sp-mobile-toggle { display: inline-flex; }
-    .sp-header-inner { padding: 10px 16px; }
-    .sp-wordmark .sp-name { font-size: 21px; }
-    .sp-hero { grid-template-columns: 1fr; padding: 20px 18px 34px 18px; gap: 20px; }
-    .sp-hero h1 { font-size: 32px; margin-bottom: 10px; }
-    .sp-hero-desc { font-size: 14px; margin-bottom: 16px; }
-    .sp-hero-ctas { margin-bottom: 16px; }
-    .sp-hero-photo { aspect-ratio: 4 / 3.5; }
+    .sp-header-inner { padding: 9px 16px; }
+    .sp-wordmark .sp-name { font-size: 20px; }
+    .sp-hero { grid-template-columns: 1fr; padding: 14px 16px 26px 16px; gap: 16px; }
+    .sp-hero h1 { font-size: 29px; margin-bottom: 8px; line-height: 1.08; }
+    .sp-hero-desc { font-size: 13.5px; margin-bottom: 14px; }
+    .sp-hero-ctas { margin-bottom: 14px; gap: 8px; }
+    .sp-hero-photo { aspect-ratio: 4 / 3.2; }
     .sp-hero-float { left: 10px; bottom: 10px; padding: 8px 12px; }
     .sp-trust-inner { grid-template-columns: 1fr 1fr; padding: 16px 18px; }
     .sp-section { padding: 40px 18px; }
@@ -683,9 +715,9 @@
     .sp-editorial-grid { padding: 40px 18px; gap: 26px; }
     .sp-founder-copy { padding: 28px 22px; }
     .sp-testi-grid, .sp-footer-inner, .sp-modal-grid { grid-template-columns: 1fr; }
-    .sp-footer { padding-bottom: 84px; }
+    .sp-footer { padding-bottom: 110px; }
     .sp-footer-bottom { padding-right: 0; }
-    .sp-wa-float { right: 14px; bottom: 14px; padding: 9px 14px; font-size: 12px; }
+    .sp-wa-float { right: 14px; bottom: 84px; padding: 8px 13px; font-size: 12px; }
   }
 </style>
 </head>
@@ -743,7 +775,7 @@
         </p>
         <div class="sp-hero-ctas">
           <a href="#catalogo" class="sp-btn-primary">
-            Explorar Tienda
+            Ver Tienda
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a href="https://api.whatsapp.com/send?phone=+526142417446" target="_blank" rel="noopener noreferrer" class="sp-btn-secondary">
@@ -768,10 +800,10 @@
 
       <div class="sp-hero-visual">
         <div class="sp-hero-photo">
-          <img src="images/hero-elv-plus.jpeg" alt="Suplemento botánico ELV Control+ Selene Padilla">
+          <img src="images/hero-elv-plus.webp" alt="Suplemento botánico ELV Control+ Selene Padilla">
         </div>
         <button type="button" class="sp-hero-float" onclick="openProductModal(148)">
-          <img src="images/prod-148.png" alt="ELV Control Plus">
+          <img src="images/prod-148.webp" alt="ELV Control Plus">
           <div>
             <strong>ELV Control + · 90 Cápsulas</strong>
             <span>Raíz de tejocote, té verde y espirulina · $1,250 MXN</span>
@@ -839,10 +871,10 @@
       <div class="sp-editorial-grid">
         <div class="sp-mosaic">
           <div class="sp-mosaic-img">
-            <img src="images/mosaic-tabs.jpeg" alt="Tabletas naturales de raíz de tejocote Selene Padilla" loading="lazy">
+            <img src="images/mosaic-tabs.webp" alt="Tabletas naturales de raíz de tejocote Selene Padilla" loading="lazy">
           </div>
           <div class="sp-mosaic-img is-offset">
-            <img src="images/mosaic-xganeem.jpeg" alt="Cápsulas X-Ganeem Moringa y Neem" loading="lazy">
+            <img src="images/mosaic-xganeem.webp" alt="Cápsulas X-Ganeem Moringa y Neem" loading="lazy">
           </div>
         </div>
 
@@ -903,7 +935,7 @@
           </div>
         </div>
         <div class="sp-founder-photo">
-          <img src="images/founder-selene.jpeg" alt="Selene Padilla presentando suplemento ELV Control" loading="lazy">
+          <img src="images/founder-selene.webp" alt="Selene Padilla presentando suplemento ELV Control" loading="lazy">
         </div>
       </div>
     </section>
@@ -982,15 +1014,15 @@
       <div class="sp-footer-col">
         <h4>Información Legal</h4>
         <ul>
-          <li><button type="button" onclick="openLegalModal('privacidad')">Aviso de Privacidad</button></li>
-          <li><button type="button" onclick="openLegalModal('terminos')">Términos y Condiciones</button></li>
-          <li><button type="button" onclick="openLegalModal('envios')">Envíos y Devoluciones</button></li>
+          <li><a href="aviso-de-privacidad.html">Aviso de Privacidad</a></li>
+          <li><a href="terminos-y-condiciones.html">Términos y Condiciones</a></li>
+          <li><a href="politica-de-envios-y-devoluciones.html">Política de Envíos y Devoluciones</a></li>
         </ul>
       </div>
     </div>
 
     <div class="sp-footer-bottom">
-      <span>© 2026 Selene Padilla. Todos los derechos reservados.</span>
+      <span>© 2026 María Selene Padilla de la Riva · Selene Padilla. Todos los derechos reservados.</span>
       <span>Precios en MXN (IVA incluido) · Este producto no es un medicamento.</span>
     </div>
   </footer>
@@ -1008,13 +1040,22 @@
       </div>
       <div id="cartBody" class="sp-drawer-body"></div>
       <div class="sp-drawer-foot">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:15px;">
-          <span style="color:var(--muted);">Subtotal:</span>
+        <div class="sp-cp-box">
+          <label for="shippingCp" style="display:block; font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:6px;">Calcula tu envío por Código Postal (Todo México)</label>
+          <div class="sp-cp-row">
+            <input id="shippingCp" class="sp-cp-input" type="text" inputmode="numeric" maxlength="5" placeholder="Ej. 31000 o 06700" oninput="updateShippingEstimate()">
+          </div>
+          <div id="shippingStatus" class="sp-cp-status">Chihuahua capital (C.P. 31000–31699): entrega local GRATIS al día siguiente. Resto de México: 3 a 5 días hábiles.</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:15px;">
+          <span style="color:var(--muted);">Total estimado:</span>
           <strong id="cartTotal" style="color:var(--emerald); font-size:18px;">$0.00 MXN</strong>
         </div>
-        <p style="font-size:11.5px; color:var(--muted); margin:0 0 12px 0;">Envío gratis en Chihuahua capital (C.P. 31000–31699). Confirma tu C.P. para envíos nacionales.</p>
-        <button type="button" class="sp-btn-primary" style="width:100%;" onclick="checkoutWhatsApp()">
+        <button type="button" class="sp-btn-primary" style="width:100%; margin-bottom:8px;" onclick="checkoutWhatsApp()">
           💬 Enviar Pedido por WhatsApp →
+        </button>
+        <button type="button" class="sp-btn-secondary" style="width:100%; height:40px; font-size:12.5px;" onclick="checkoutEmail()">
+          ✉️ Enviar Pedido por Correo
         </button>
       </div>
     </div>
@@ -1031,25 +1072,34 @@
   </div>
 
 <script>
+const SHIPPING_CONFIG = {
+  localCpMin: 31000,
+  localCpMax: 31699,
+  localFee: 0,
+  localEta: "Al día siguiente del pedido (entrega local a domicilio, sin guía)",
+  nationalFee: 0, // Configurable: tarifa base nacional (referencia guía Exprés $152.22 MXN / DHL zona extendida $251.89 MXN)
+  nationalEta: "3 a 5 días hábiles (Todo México)"
+};
+
 const PRODUCTS = [
-  { id: 71, title: "CÁPSULA", reg: 1285, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "CAPSULA Elv Control es un suplemento natural diseñado para apoyar un estilo de vida saludable y mantener equilibrio y bienestar diario.", desc: "Suplemento natural diseñado para apoyar un estilo de vida saludable. Ingredientes: Raíz de tejocote, Alga espirulina y Nopal. Modo de uso: 1 cápsula al día después del alimento más abundante.", img: "images/prod-71.png" },
-  { id: 146, title: "TABLETA", reg: 1240, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Tableta de raíz de tejocote combinada con hoja de sen y su extracto herbal para acompañar tu equilibrio interno.", desc: "Mezcla de raíz de tejocote y hoja de sen que acompaña tu bienestar y rutina diaria. Modo de uso: 1 tableta al día después de tu alimento más fuerte.", img: "images/prod-146.png" },
-  { id: 148, title: "ELV CONTROL +", reg: 1465, sale: 1250, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Fórmula renovada con raíz de tejocote, alga espirulina, té verde, cromo y yodo para tu energía y bienestar.", desc: "La evolución de nuestra cápsula de raíz de tejocote. Combina raíz de tejocote, alga espirulina, té verde, cromo y yodo para acompañar el equilibrio de tu cuerpo de forma integral.", img: "images/prod-148.png" },
-  { id: 162, title: "EAUKALIN", reg: 435, sale: 225, cats: ["complementos"], excerpt: "Alcalinizante iónico de origen mineral con magnesio, sodio, potasio, calcio y cloruro. Rinde hasta 40 litros.", desc: "Potente alcalinizante mineral en gotas que favorece la hidratación, digestión y equilibrio mineral. Modo de uso: Diluir 10 gotas en 1 litro de agua natural diariamente.", img: "images/prod-162.png" },
-  { id: 186, title: "CÁPSULA MORINGA Y NEEM X-GANEEM", reg: 435, sale: 305, cats: ["individuales", "complementos"], excerpt: "Fuente natural de proteínas, vitaminas del complejo B, antioxidantes Omega y fitonutrientes con Moringa y Neem.", desc: "Aporta vitaminas, minerales y antioxidantes que refuerzan defensas, favorecen el proceso digestivo e incrementan tu energía. Modo de uso: 2 cápsulas después de desayunar.", img: "images/prod-186.png" },
-  { id: 191, title: "KIT ACELERADOR BÁSICO", reg: 1585, sale: 1385, cats: ["kits-aceleradores"], excerpt: "Incluye cápsulas ELV Control (hasta 3 meses), cápsulas X-Ganeem y gotas minerales Eaukalin para 1 mes.", desc: "Paquete diseñado para acompañarte desde el inicio combinando cápsulas de raíz de tejocote, moringa/neem y minerales iónicos Eaukalin.", img: "images/prod-191.png" },
-  { id: 229, title: "TRÍO ACELERADOR COMPLETO", reg: 2045, sale: 1845, cats: ["kits-aceleradores"], excerpt: "Paquete completo para un proceso integral de hasta 3 meses con ELV Control, X-Ganeem y Eaukalin.", desc: "Incluye todo lo necesario para un tratamiento de hasta 3 meses acompañando tu proceso de forma integral con ELV Control, X-Ganeem y Eaukalin.", img: "images/prod-229.png" },
-  { id: 231, title: "KIT BÁSICO TABLETA", reg: 1535, sale: 1380, cats: ["kits-aceleradores"], excerpt: "Combina Tableta de Raíz de Tejocote, X-Ganeem (Moringa + Neem) y gotas Eaukalin para una rutina práctica.", desc: "Perfecto para comenzar de manera ligera y natural combinando tres fórmulas botánicas y minerales para tu energía y equilibrio diario.", img: "images/prod-231.png" },
-  { id: 233, title: "KIT COMPLETO TABLETA", reg: 2135, sale: 1845, cats: ["kits-aceleradores"], excerpt: "Acompañamiento completo en presentación tableta con X-Ganeem y Eaukalin para tu balance diario.", desc: "Reúne Tableta de Raíz de Tejocote, X-Ganeem y gotas Eaukalin para integrarse fácilmente en tu rutina y apoyar energía y bienestar.", img: "images/prod-233.png" },
-  { id: 235, title: "KIT COMPLETO ELV CONTROL PLUS", reg: 2270, sale: 2045, cats: ["kits-aceleradores"], excerpt: "Nuestra línea avanzada ELV Control+ junto con X-Ganeem y Eaukalin para ~3 meses de acompañamiento.", desc: "Combina ELV Control+ (tejocote, espirulina, té verde, cromo y yodo), X-Ganeem y Eaukalin. No recomendado en personas con hipertiroidismo o tiroiditis.", img: "images/prod-235.png" },
-  { id: 237, title: "ELV CONTROL KIT SENCILLO", reg: 1860, sale: 1701, cats: ["kits-aceleradores"], excerpt: "Fórmula actualizada ELV Control+ combinada para impulsar tu energía, metabolismo y vitalidad diaria.", desc: "Fórmula avanzada con raíz de tejocote, alga espirulina, té verde y cromo para acompañar el equilibrio integral de tu organismo.", img: "images/prod-237.png" },
-  { id: 424, title: "KIT RAÍZ DE TEJOCOTE ORIGINAL", reg: 3120, sale: 2850, cats: ["kits-aceleradores", "raiz-de-tejocote"], excerpt: "Tratamiento continuo de 9 meses con Raíz de Tejocote Original para quienes buscan constancia y mayor ahorro.", desc: "Kit de 9 meses diseñado para acompañarte durante un proceso continuo con la Raíz de Tejocote Original y hábitos saludables.", img: "images/prod-424.png" },
-  { id: 425, title: "ELV ALI OTEC", reg: 1238, sale: 1050, cats: ["individuales"], excerpt: "90 microdosis del corazón de raíz de tejocote (Crataegus mexicana), fuente natural de vitamina C y pectina.", desc: "Cada frasco contiene 90 microdosis suficientes para aproximadamente 3 meses de uso continuo apoyando el control de talla natural.", img: "images/prod-425.png" },
-  { id: 475, title: "KIT SENCILLO DE RAÍZ DE TEJOCOTE", reg: 1520, sale: 1385, cats: ["raiz-de-tejocote"], excerpt: "Complementos X-Ganeem y Eaukalin para 1 mes más Raíz de Tejocote para tratamiento de 3 meses.", desc: "Paquete práctico que combina raíz de tejocote, moringa/neem y minerales iónicos para apoyar tu bienestar durante el proceso.", img: "images/prod-475.png" },
-  { id: 478, title: "RAÍZ DE TEJOCOTE – KIT PARA 9 MESES", reg: 3123, sale: 2850, cats: ["raiz-de-tejocote"], excerpt: "Tratamiento completo de 9 meses en cápsula original con raíz de tejocote, espirulina y fibra de nopal.", desc: "Un compromiso contigo y con tu bienestar natural: 9 meses de acompañamiento constante con la fórmula original de cápsula.", img: "images/prod-478.png" },
-  { id: 480, title: "KIT CÁPSULA", reg: 1845, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Paquete equilibrado en cápsulas de raíz de tejocote junto con X-Ganeem y gotas minerales Eaukalin.", desc: "Combina cápsula de raíz de tejocote, moringa y neem (X-Ganeem) y minerales Eaukalin para una rutina diaria completa.", img: "images/prod-480.png" },
-  { id: 482, title: "KIT TABLETA", reg: 1748, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Kit sencillo de Tableta de Raíz de Tejocote con hoja de sen, X-Ganeem (Moringa + Neem) y Eaukalin.", desc: "Reúne tres fórmulas naturales pensadas para comenzar de manera práctica y gradual tu rutina de cuidado personal.", img: "images/prod-482.png" },
-  { id: 484, title: "KIT TROZO", reg: 1786, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Presentación tradicional en trozo acompañada de cápsulas X-Ganeem y gotas minerales Eaukalin.", desc: "Raíz de tejocote tradicional en trozo combinada con vitaminas de X-Ganeem y minerales de Eaukalin.", img: "images/prod-484.png" }
+  { id: 71, title: "CÁPSULA", reg: 1285, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "CÁPSULA ELV Control es un suplemento natural diseñado para apoyar un estilo de vida saludable y mantener equilibrio y bienestar diario.", desc: "Suplemento natural diseñado para apoyar un estilo de vida saludable. Ingredientes: Raíz de tejocote, Alga espirulina y Nopal. Modo de uso: 1 cápsula al día después del alimento más abundante.", img: "images/prod-71.webp" },
+  { id: 146, title: "TABLETA", reg: 1240, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Tableta de raíz de tejocote combinada con hoja de sen y su extracto herbal para acompañar tu equilibrio interno.", desc: "Mezcla de raíz de tejocote y hoja de sen que acompaña tu bienestar y rutina diaria. Modo de uso: 1 tableta al día después de tu alimento más fuerte.", img: "images/prod-146.webp" },
+  { id: 148, title: "ELV CONTROL +", reg: 1465, sale: 1250, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Fórmula renovada con raíz de tejocote, alga espirulina, té verde, cromo y yodo para tu energía y bienestar.", desc: "La evolución de nuestra cápsula de raíz de tejocote. Combina raíz de tejocote, alga espirulina, té verde, cromo y yodo para acompañar el equilibrio de tu cuerpo de forma integral.", img: "images/prod-148.webp" },
+  { id: 162, title: "EAUKALIN", reg: 435, sale: 225, cats: ["complementos"], excerpt: "Alcalinizante iónico de origen mineral con magnesio, sodio, potasio, calcio y cloruro. Rinde hasta 40 litros.", desc: "Potente alcalinizante mineral en gotas que favorece la hidratación, digestión y equilibrio mineral. Modo de uso: Diluir 10 gotas en 1 litro de agua natural diariamente.", img: "images/prod-162.webp" },
+  { id: 186, title: "CÁPSULA MORINGA Y NEEM X-GANEEM", reg: 435, sale: 305, cats: ["individuales", "complementos"], excerpt: "Fuente natural de proteínas, vitaminas del complejo B, antioxidantes Omega y fitonutrientes con Moringa y Neem.", desc: "Aporta vitaminas, minerales y antioxidantes que refuerzan defensas, favorecen el proceso digestivo e incrementan tu energía. Modo de uso: 2 cápsulas después de desayunar.", img: "images/prod-186.webp" },
+  { id: 191, title: "KIT ACELERADOR BÁSICO", reg: 1585, sale: 1385, cats: ["kits-aceleradores"], excerpt: "Incluye cápsulas ELV Control (hasta 3 meses), cápsulas X-Ganeem y gotas minerales Eaukalin para 1 mes.", desc: "Paquete diseñado para acompañarte desde el inicio combinando cápsulas de raíz de tejocote, moringa/neem y minerales iónicos Eaukalin.", img: "images/prod-191.webp" },
+  { id: 229, title: "TRÍO ACELERADOR COMPLETO", reg: 2045, sale: 1845, cats: ["kits-aceleradores"], excerpt: "Paquete completo para un proceso integral de hasta 3 meses con ELV Control, X-Ganeem y Eaukalin.", desc: "Incluye todo lo necesario para un tratamiento de hasta 3 meses acompañando tu proceso de forma integral con ELV Control, X-Ganeem y Eaukalin.", img: "images/prod-229.webp" },
+  { id: 231, title: "KIT BÁSICO TABLETA", reg: 1535, sale: 1380, cats: ["kits-aceleradores"], excerpt: "Combina Tableta de Raíz de Tejocote, X-Ganeem (Moringa + Neem) y gotas Eaukalin para una rutina práctica.", desc: "Perfecto para comenzar de manera ligera y natural combinando tres fórmulas botánicas y minerales para tu energía y equilibrio diario.", img: "images/prod-231.webp" },
+  { id: 233, title: "KIT COMPLETO TABLETA", reg: 2135, sale: 1845, cats: ["kits-aceleradores"], excerpt: "Acompañamiento completo en presentación tableta con X-Ganeem y Eaukalin para tu balance diario.", desc: "Reúne Tableta de Raíz de Tejocote, X-Ganeem y gotas Eaukalin para integrarse fácilmente en tu rutina y apoyar energía y bienestar.", img: "images/prod-233.webp" },
+  { id: 235, title: "KIT COMPLETO ELV CONTROL PLUS", reg: 2270, sale: 2045, cats: ["kits-aceleradores"], excerpt: "Nuestra línea avanzada ELV Control+ junto con X-Ganeem y Eaukalin para ~3 meses de acompañamiento.", desc: "Combina ELV Control+ (tejocote, espirulina, té verde, cromo y yodo), X-Ganeem y Eaukalin. No recomendado en personas con hipertiroidismo o tiroiditis.", img: "images/prod-235.webp" },
+  { id: 237, title: "ELV CONTROL KIT SENCILLO", reg: 1860, sale: 1701, cats: ["kits-aceleradores"], excerpt: "Fórmula actualizada ELV Control+ combinada para impulsar tu energía, metabolismo y vitalidad diaria.", desc: "Fórmula avanzada con raíz de tejocote, alga espirulina, té verde y cromo para acompañar el equilibrio integral de tu organismo.", img: "images/prod-237.webp" },
+  { id: 424, title: "KIT RAÍZ DE TEJOCOTE ORIGINAL", reg: 3120, sale: 2850, cats: ["kits-aceleradores", "raiz-de-tejocote"], excerpt: "Tratamiento continuo de 9 meses con Raíz de Tejocote Original para quienes buscan constancia y mayor ahorro.", desc: "Kit de 9 meses diseñado para acompañarte durante un proceso continuo con la Raíz de Tejocote Original y hábitos saludables.", img: "images/prod-424.webp" },
+  { id: 425, title: "ELV ALI OTEC", reg: 1238, sale: 1050, cats: ["individuales"], excerpt: "90 microdosis del corazón de raíz de tejocote (Crataegus mexicana), fuente natural de vitamina C y pectina.", desc: "Cada frasco contiene 90 microdosis suficientes para aproximadamente 3 meses de uso continuo apoyando el control de talla natural.", img: "images/prod-425.webp" },
+  { id: 475, title: "KIT SENCILLO DE RAÍZ DE TEJOCOTE", reg: 1520, sale: 1385, cats: ["raiz-de-tejocote"], excerpt: "Complementos X-Ganeem y Eaukalin para 1 mes más Raíz de Tejocote para tratamiento de 3 meses.", desc: "Paquete práctico que combina raíz de tejocote, moringa/neem y minerales iónicos para apoyar tu bienestar durante el proceso.", img: "images/prod-475.webp" },
+  { id: 478, title: "RAÍZ DE TEJOCOTE – KIT PARA 9 MESES", reg: 3123, sale: 2850, cats: ["raiz-de-tejocote"], excerpt: "Tratamiento completo de 9 meses en cápsula original con raíz de tejocote, espirulina y fibra de nopal.", desc: "Un compromiso contigo y con tu bienestar natural: 9 meses de acompañamiento constante con la fórmula original de cápsula.", img: "images/prod-478.webp" },
+  { id: 480, title: "KIT CÁPSULA", reg: 1845, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Paquete equilibrado en cápsulas de raíz de tejocote junto con X-Ganeem y gotas minerales Eaukalin.", desc: "Combina cápsula de raíz de tejocote, moringa y neem (X-Ganeem) y minerales Eaukalin para una rutina diaria completa.", img: "images/prod-480.webp" },
+  { id: 482, title: "KIT TABLETA", reg: 1748, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Kit sencillo de Tableta de Raíz de Tejocote con hoja de sen, X-Ganeem (Moringa + Neem) y Eaukalin.", desc: "Reúne tres fórmulas naturales pensadas para comenzar de manera práctica y gradual tu rutina de cuidado personal.", img: "images/prod-482.webp" },
+  { id: 484, title: "KIT TROZO", reg: 1786, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Presentación tradicional en trozo acompañada de cápsulas X-Ganeem y gotas minerales Eaukalin.", desc: "Raíz de tejocote tradicional en trozo combinada con vitaminas de X-Ganeem y minerales de Eaukalin.", img: "images/prod-484.webp" }
 ];
 
 const CAT_LABELS = {
@@ -1221,15 +1271,59 @@ function updateCartUI() {
   `).join("");
 }
 
+function getShippingInfo() {
+  const raw = (document.getElementById("shippingCp")?.value || "").replace(/\D/g, "");
+  if (raw.length !== 5) {
+    return { valid: false, cp: raw, zone: "Pendiente de C.P.", fee: 0, eta: "Ingresa tu C.P. de 5 dígitos" };
+  }
+  const num = parseInt(raw, 10);
+  if (num >= SHIPPING_CONFIG.localCpMin && num <= SHIPPING_CONFIG.localCpMax) {
+    return { valid: true, isLocal: true, cp: raw, zone: "Entrega local Chihuahua capital (GRATIS)", fee: SHIPPING_CONFIG.localFee, eta: SHIPPING_CONFIG.localEta };
+  }
+  return { valid: true, isLocal: false, cp: raw, zone: "Envío nacional (Todo México)", fee: SHIPPING_CONFIG.nationalFee, eta: SHIPPING_CONFIG.nationalEta };
+}
+
+function updateShippingEstimate() {
+  const el = document.getElementById("shippingStatus");
+  if (!el) return;
+  const info = getShippingInfo();
+  el.classList.remove("is-local", "is-national");
+  if (!info.valid) {
+    el.textContent = "Chihuahua capital (C.P. 31000–31699): entrega local GRATIS al día siguiente. Resto de México: 3 a 5 días hábiles.";
+  } else if (info.isLocal) {
+    el.classList.add("is-local");
+    el.textContent = `✓ C.P. ${info.cp}: Entrega local GRATIS en Chihuahua capital. ${info.eta}.`;
+  } else {
+    el.classList.add("is-national");
+    el.textContent = `✓ C.P. ${info.cp}: ${info.zone} · Plazo estimado: ${info.eta}. (Zonas extendidas se confirman antes de enviar).`;
+  }
+}
+
+function buildOrderMessage() {
+  const lines = cart.map(i => `• ${i.qty}x ${i.title} (${fmtMoney(i.sale * i.qty)})`);
+  const total = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
+  const ship = getShippingInfo();
+  const shipLine = ship.valid
+    ? `Código Postal: ${ship.cp}\nModalidad: ${ship.zone}\nTiempo estimado: ${ship.eta}`
+    : "Código Postal: (pendiente de confirmar)";
+  return `Hola Selene, me gustaría realizar este pedido desde selenepadilla.online:\n\n${lines.join("\n")}\n\nSubtotal: ${fmtMoney(total)} MXN\n${shipLine}\n\n¿Me confirmas envío y datos de pago?`;
+}
+
 function checkoutWhatsApp() {
   if (!cart.length) {
     alert("Añade al menos un producto a tu carrito antes de enviar tu pedido.");
     return;
   }
-  const lines = cart.map(i => `• ${i.qty}x ${i.title} (${fmtMoney(i.sale * i.qty)})`);
-  const total = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
-  const msg = `Hola Selene, me gustaría realizar este pedido desde tu tienda:\n\n${lines.join("\n")}\n\nSubtotal: ${fmtMoney(total)} MXN\n¿Me confirmas envío y datos de pago?`;
-  window.open("https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage()), "_blank");
+}
+
+function checkoutEmail() {
+  if (!cart.length) {
+    alert("Añade al menos un producto a tu carrito antes de enviar tu pedido.");
+    return;
+  }
+  const subject = "Nuevo pedido desde selenepadilla.online";
+  window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildOrderMessage());
 }
 
 function toggleCart(open) {
