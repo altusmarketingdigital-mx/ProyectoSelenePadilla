@@ -628,7 +628,57 @@
   }
   .sp-cp-status { font-size: 12px; margin-top: 7px; line-height: 1.4; color: var(--muted); }
   .sp-cp-status.is-local { color: var(--emerald); font-weight: 600; }
-  .sp-cp-status.is-national { color: #1C4E3E; }
+  .sp-cp-status.is-national { color: #1C4E3E; font-weight: 600; }
+  .sp-ship-form {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    gap: 8px;
+  }
+  .sp-ship-form.is-visible { display: grid; }
+  .sp-ship-form-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--emerald);
+    margin: 0 0 2px 0;
+  }
+  .sp-ship-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sp-ship-input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .sp-ship-input:focus { outline: none; border-color: var(--emerald); }
+  .sp-ship-input.is-invalid { border-color: #C0392B; background: #FFF6F5; }
+  .sp-ship-error { font-size: 12px; color: #C0392B; font-weight: 600; display: none; margin-top: 4px; }
+  .sp-ship-error.is-visible { display: block; }
+  .sp-btn-mp {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 999px;
+    background: #009EE3;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 8px;
+  }
+  .sp-btn-mp:hover { background: #0082BC; transform: translateY(-1px); }
+  .sp-btn-mp:disabled { opacity: 0.65; cursor: wait; }
 
   /* ================== CART DRAWER & MODALS ================== */
   .sp-backdrop {
@@ -1038,25 +1088,61 @@
         <h3>Tu Carrito</h3>
         <button type="button" class="sp-pill-btn" onclick="toggleCart(false)">✕ Cerrar</button>
       </div>
-      <div id="cartBody" class="sp-drawer-body"></div>
-      <div class="sp-drawer-foot">
-        <div class="sp-cp-box">
-          <label for="shippingCp" style="display:block; font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:6px;">Calcula tu envío por Código Postal (Todo México)</label>
+      <div class="sp-drawer-body">
+        <div id="cartBody" style="display:grid; gap:10px;"></div>
+        <div id="shippingSection" class="sp-cp-box" style="margin-bottom:0;">
+          <label for="shippingCp" style="display:block; font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:6px;">1. Código Postal de entrega (Todo México)</label>
           <div class="sp-cp-row">
-            <input id="shippingCp" class="sp-cp-input" type="text" inputmode="numeric" maxlength="5" placeholder="Ej. 31000 o 06700" oninput="updateShippingEstimate()">
+            <input id="shippingCp" class="sp-cp-input" type="text" inputmode="numeric" maxlength="5" placeholder="Ej. 31000 o 27440" oninput="updateShippingEstimate()">
           </div>
-          <div id="shippingStatus" class="sp-cp-status">Chihuahua capital (C.P. 31000–31699): entrega local GRATIS al día siguiente. Resto de México: 3 a 5 días hábiles.</div>
+          <div id="shippingStatus" class="sp-cp-status">Ingresa tu C.P. de 5 dígitos para calcular envío y llenar tus datos de entrega.</div>
+
+          <div id="shippingFormWrap" class="sp-ship-form">
+            <p class="sp-ship-form-title">2. Datos de envío</p>
+            <input id="shipName" class="sp-ship-input" type="text" placeholder="Nombre completo *" autocomplete="name">
+            <div class="sp-ship-grid2">
+              <input id="shipPhone" class="sp-ship-input" type="tel" placeholder="Teléfono / WhatsApp *" autocomplete="tel">
+              <input id="shipEmail" class="sp-ship-input" type="email" placeholder="Correo electrónico *" autocomplete="email">
+            </div>
+            <input id="shipStreet" class="sp-ship-input" type="text" placeholder="Calle, núm. exterior e interior *" autocomplete="street-address">
+            <div class="sp-ship-grid2">
+              <input id="shipColony" class="sp-ship-input" type="text" placeholder="Colonia *">
+              <input id="shipCityState" class="sp-ship-input" type="text" placeholder="Ciudad y Estado *">
+            </div>
+            <input id="shipNotes" class="sp-ship-input" type="text" placeholder="Referencias del domicilio *">
+            <div id="shipError" class="sp-ship-error"></div>
+          </div>
         </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:15px;">
-          <span style="color:var(--muted);">Total estimado:</span>
-          <strong id="cartTotal" style="color:var(--emerald); font-size:18px;">$0.00 MXN</strong>
+      </div>
+      <div class="sp-drawer-foot">
+        <div style="display:grid; gap:4px; margin-bottom:10px; font-size:13px;">
+          <div style="display:flex; justify-content:space-between; color:var(--muted);">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">$0.00 MXN</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--muted);">
+            <span>Envío:</span>
+            <span id="cartShipping">Por calcular</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:15px; padding-top:4px; border-top:1px solid var(--line);">
+            <span style="color:var(--ink); font-weight:600;">Total estimado:</span>
+            <strong id="cartTotal" style="color:var(--emerald); font-size:18px;">$0.00 MXN</strong>
+          </div>
         </div>
-        <button type="button" class="sp-btn-primary" style="width:100%; margin-bottom:8px;" onclick="checkoutWhatsApp()">
-          💬 Enviar Pedido por WhatsApp →
+        <button id="mpPayBtn" type="button" class="sp-btn-mp" onclick="confirmAndCreateShipment('mercadopago')">
+          💳 Pagar con Mercado Pago (Mercado Libre)
         </button>
-        <button type="button" class="sp-btn-secondary" style="width:100%; height:40px; font-size:12.5px;" onclick="checkoutEmail()">
-          ✉️ Enviar Pedido por Correo
+        <button id="confirmOrderBtn" type="button" class="sp-btn-primary" style="width:100%; margin-bottom:8px;" onclick="confirmAndCreateShipment('confirm')">
+          ✓ Confirmar pedido y generar envío
         </button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="sp-btn-secondary" style="width:100%; height:38px; font-size:12px;" onclick="confirmAndCreateShipment('whatsapp')">
+            💬 WhatsApp
+          </button>
+          <button type="button" class="sp-btn-secondary" style="width:100%; height:38px; font-size:12px;" onclick="confirmAndCreateShipment('email')">
+            ✉️ Correo
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1077,8 +1163,10 @@ const SHIPPING_CONFIG = {
   localCpMax: 31699,
   localFee: 0,
   localEta: "Al día siguiente del pedido (entrega local a domicilio, sin guía)",
-  nationalFee: 0, // Configurable: tarifa base nacional (referencia guía Exprés $152.22 MXN / DHL zona extendida $251.89 MXN)
-  nationalEta: "3 a 5 días hábiles (Todo México)"
+  nationalFee: 152.22, // Configurable: tarifa base nacional Exprés ($152.22 MXN; DHL zona extendida $251.89 MXN)
+  nationalEta: "3 a 5 días hábiles (Todo México)",
+  apiEndpoint: "/api/create-shipment",
+  mpEndpoint: "/api/create-mp-preference"
 };
 
 const PRODUCTS = [
@@ -1245,9 +1333,20 @@ function changeQty(id, delta) {
 
 function updateCartUI() {
   const count = cart.reduce((acc, c) => acc + c.qty, 0);
-  const total = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
+  const subtotal = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
+  const ship = getShippingInfo();
+  const shipCost = (cart.length && ship.valid) ? ship.fee : 0;
+  const grandTotal = subtotal + shipCost;
+
   document.getElementById("cartCount").textContent = count;
-  document.getElementById("cartTotal").textContent = fmtMoney(total) + " MXN";
+  const subEl = document.getElementById("cartSubtotal");
+  const shipEl = document.getElementById("cartShipping");
+  if (subEl) subEl.textContent = fmtMoney(subtotal) + " MXN";
+  if (shipEl) {
+    if (!cart.length || !ship.valid) shipEl.textContent = "Por calcular";
+    else shipEl.textContent = shipCost === 0 ? "GRATIS" : fmtMoney(shipCost) + " MXN";
+  }
+  document.getElementById("cartTotal").textContent = fmtMoney(grandTotal) + " MXN";
 
   const body = document.getElementById("cartBody");
   if (!cart.length) {
@@ -1283,48 +1382,252 @@ function getShippingInfo() {
   return { valid: true, isLocal: false, cp: raw, zone: "Envío nacional (Todo México)", fee: SHIPPING_CONFIG.nationalFee, eta: SHIPPING_CONFIG.nationalEta };
 }
 
+let lastLookedUpCp = "";
+
+async function lookupPostalCodeMX(cp) {
+  if (cp === lastLookedUpCp) return;
+  lastLookedUpCp = cp;
+  const cityInput = document.getElementById("shipCityState");
+  const colonyInput = document.getElementById("shipColony");
+  try {
+    const resp = await fetch(`https://api.zippopotam.us/mx/${cp}`);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const place = data?.places?.[0];
+    if (!place) return;
+    const state = place.state || "";
+    const placeName = place["place name"] || "";
+    if (cityInput && state) {
+      cityInput.value = placeName && placeName !== state ? `${placeName}, ${state}` : state;
+    }
+    if (colonyInput && placeName && !colonyInput.value.trim()) {
+      colonyInput.value = placeName;
+    }
+  } catch (_) {
+    // Silencioso si no hay conexión; el cliente puede escribir Ciudad y Estado manualmente
+  }
+}
+
 function updateShippingEstimate() {
   const el = document.getElementById("shippingStatus");
+  const formWrap = document.getElementById("shippingFormWrap");
+  const cityInput = document.getElementById("shipCityState");
   if (!el) return;
   const info = getShippingInfo();
   el.classList.remove("is-local", "is-national");
   if (!info.valid) {
-    el.textContent = "Chihuahua capital (C.P. 31000–31699): entrega local GRATIS al día siguiente. Resto de México: 3 a 5 días hábiles.";
+    el.textContent = "Ingresa tu C.P. de 5 dígitos para calcular envío y llenar tus datos de entrega.";
+    if (formWrap) formWrap.classList.remove("is-visible");
   } else if (info.isLocal) {
     el.classList.add("is-local");
     el.textContent = `✓ C.P. ${info.cp}: Entrega local GRATIS en Chihuahua capital. ${info.eta}.`;
+    if (formWrap) formWrap.classList.add("is-visible");
+    if (cityInput) cityInput.value = "Chihuahua, Chih.";
   } else {
     el.classList.add("is-national");
-    el.textContent = `✓ C.P. ${info.cp}: ${info.zone} · Plazo estimado: ${info.eta}. (Zonas extendidas se confirman antes de enviar).`;
+    const feeText = info.fee > 0 ? ` · Envío: ${fmtMoney(info.fee)} MXN` : "";
+    el.textContent = `✓ C.P. ${info.cp}: ${info.zone}${feeText} · ${info.eta}. Completa tus datos de envío abajo.`;
+    if (formWrap) formWrap.classList.add("is-visible");
+    if (cityInput && cityInput.value.trim() === "Chihuahua, Chih.") cityInput.value = "";
+    lookupPostalCodeMX(info.cp);
   }
+  updateCartUI();
 }
 
-function buildOrderMessage() {
-  const lines = cart.map(i => `• ${i.qty}x ${i.title} (${fmtMoney(i.sale * i.qty)})`);
-  const total = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
+function validateShippingForm() {
+  const errEl = document.getElementById("shipError");
+  const cpInput = document.getElementById("shippingCp");
   const ship = getShippingInfo();
-  const shipLine = ship.valid
-    ? `Código Postal: ${ship.cp}\nModalidad: ${ship.zone}\nTiempo estimado: ${ship.eta}`
-    : "Código Postal: (pendiente de confirmar)";
-  return `Hola Selene, me gustaría realizar este pedido desde selenepadilla.online:\n\n${lines.join("\n")}\n\nSubtotal: ${fmtMoney(total)} MXN\n${shipLine}\n\n¿Me confirmas envío y datos de pago?`;
+  if (!ship.valid) {
+    if (cpInput) { cpInput.classList.add("is-invalid"); cpInput.focus(); }
+    alert("Por favor ingresa tu Código Postal de 5 dígitos para completar tus datos de envío.");
+    return false;
+  }
+  if (cpInput) cpInput.classList.remove("is-invalid");
+
+  const requiredIds = ["shipName", "shipPhone", "shipEmail", "shipStreet", "shipColony", "shipCityState", "shipNotes"];
+  let firstInvalid = null;
+  requiredIds.forEach(id => {
+    const inp = document.getElementById(id);
+    if (!inp) return;
+    const val = inp.value.trim();
+    const invalid = !val || (id === "shipEmail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+    if (invalid) {
+      inp.classList.add("is-invalid");
+      if (!firstInvalid) firstInvalid = inp;
+    } else {
+      inp.classList.remove("is-invalid");
+    }
+  });
+
+  if (firstInvalid) {
+    if (errEl) {
+      errEl.textContent = "Por favor completa todos los campos obligatorios (*) con datos válidos.";
+      errEl.classList.add("is-visible");
+    }
+    firstInvalid.focus();
+    return false;
+  }
+  if (errEl) errEl.classList.remove("is-visible");
+  return true;
 }
 
-function checkoutWhatsApp() {
-  if (!cart.length) {
-    alert("Añade al menos un producto a tu carrito antes de enviar tu pedido.");
-    return;
-  }
-  window.open("https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage()), "_blank");
+function getOrderPayload() {
+  const subtotal = cart.reduce((acc, c) => acc + c.sale * c.qty, 0);
+  const ship = getShippingInfo();
+  const shippingCost = ship.valid ? ship.fee : 0;
+  return {
+    customer: {
+      name: document.getElementById("shipName").value.trim(),
+      phone: document.getElementById("shipPhone").value.trim(),
+      email: document.getElementById("shipEmail").value.trim(),
+      cp: ship.cp,
+      street: document.getElementById("shipStreet").value.trim(),
+      colony: document.getElementById("shipColony").value.trim(),
+      cityState: document.getElementById("shipCityState").value.trim(),
+      notes: document.getElementById("shipNotes").value.trim()
+    },
+    shipping: ship,
+    items: cart.map(i => ({ id: i.id, title: i.title, qty: i.qty, unitPrice: i.sale, lineTotal: i.sale * i.qty })),
+    totals: { subtotal, shippingCost, total: subtotal + shippingCost }
+  };
 }
 
-function checkoutEmail() {
+function buildOrderMessage(orderId = "") {
+  const payload = getOrderPayload();
+  const lines = payload.items.map(i => `• ${i.qty}x ${i.title} (${fmtMoney(i.lineTotal)})`);
+  const shipLabel = payload.totals.shippingCost === 0 ? "GRATIS" : `${fmtMoney(payload.totals.shippingCost)} MXN`;
+  const c = payload.customer;
+  const refLine = orderId ? `Folio de pedido: ${orderId}\n\n` : "";
+
+  return `Hola Selene, acabo de confirmar mi pedido en selenepadilla.online:\n\n${refLine}${lines.join("\n")}\n\nSubtotal: ${fmtMoney(payload.totals.subtotal)} MXN\nEnvío: ${shipLabel}\nTotal estimado: ${fmtMoney(payload.totals.total)} MXN\n\nDatos de envío:\n• Nombre: ${c.name}\n• Teléfono: ${c.phone}\n• Correo: ${c.email}\n• Dirección: ${c.street}, Col. ${c.colony}, ${c.cityState}, C.P. ${c.cp}\n• Referencias: ${c.notes}\n• Modalidad: ${payload.shipping.zone} (${payload.shipping.eta})`;
+}
+
+function showOrderConfirmationModal(result, payload) {
+  const shipLabel = payload.totals.shippingCost === 0 ? "GRATIS" : `${fmtMoney(payload.totals.shippingCost)} MXN`;
+  const waUrl = "https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage(result.orderId));
+  const mailUrl = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.online`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
+
+  document.getElementById("infoModalBody").innerHTML = `
+    <div class="sp-eyebrow">Pedido Confirmado</div>
+    <h2 style="font-family:var(--serif); font-size:30px; color:var(--emerald); margin:0 0 8px 0;">¡Gracias, ${payload.customer.name}!</h2>
+    <p style="font-size:13.5px; color:var(--muted); margin:0 0 14px 0;">
+      Folio: <strong style="color:var(--emerald);">${result.orderId}</strong> · ${result.shipmentStatus}
+    </p>
+    <div style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:14px; font-size:13.5px;">
+      <strong style="color:var(--emerald); display:block; margin-bottom:6px;">Resumen de envío</strong>
+      <div>${payload.customer.street}, Col. ${payload.customer.colony}, ${payload.customer.cityState}, C.P. ${payload.customer.cp}</div>
+      <div style="color:var(--muted); font-size:12.5px; margin-top:3px;">Ref: ${payload.customer.notes} · Tel: ${payload.customer.phone} · ${payload.customer.email}</div>
+      <hr style="border:none; border-top:1px solid var(--line); margin:10px 0;">
+      <div style="display:flex; justify-content:space-between;"><span>Subtotal:</span><span>${fmtMoney(payload.totals.subtotal)} MXN</span></div>
+      <div style="display:flex; justify-content:space-between;"><span>Envío (${payload.shipping.zone}):</span><span>${shipLabel}</span></div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--emerald); margin-top:4px; font-size:15px;"><span>Total:</span><span>${fmtMoney(payload.totals.total)} MXN</span></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="sp-btn-primary" style="text-align:center;">💬 Enviar por WhatsApp</a>
+      <a href="${mailUrl}" class="sp-btn-secondary" style="text-align:center;">✉️ Enviar por Correo</a>
+    </div>
+  `;
+  toggleCart(false);
+  document.getElementById("infoBackdrop").classList.add("is-open");
+}
+
+async function confirmAndCreateShipment(channel) {
   if (!cart.length) {
-    alert("Añade al menos un producto a tu carrito antes de enviar tu pedido.");
+    alert("Añade al menos un producto a tu carrito antes de continuar.");
     return;
   }
-  const subject = "Nuevo pedido desde selenepadilla.online";
-  window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildOrderMessage());
+  if (!validateShippingForm()) return;
+
+  const btn = channel === "mercadopago"
+    ? document.getElementById("mpPayBtn")
+    : document.getElementById("confirmOrderBtn");
+  const prevText = btn ? btn.textContent : "";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = channel === "mercadopago" ? "Conectando con Mercado Pago..." : "Procesando envío...";
+  }
+
+  const payload = getOrderPayload();
+  let result = {
+    ok: true,
+    orderId: (payload.shipping.isLocal ? "SP-LOC-" : "SP-NAC-") + Date.now().toString(36).toUpperCase(),
+    shipmentStatus: payload.shipping.isLocal
+      ? "Entrega local programada (Chihuahua capital)"
+      : "Orden lista para paquetería (Todo México)"
+  };
+
+  try {
+    const resp = await fetch(SHIPPING_CONFIG.apiEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && data.orderId) result = data;
+    }
+  } catch (_) {
+    // En vista previa local estática (sin Vercel Functions) continúa con el folio generado
+  }
+
+  if (channel === "mercadopago") {
+    try {
+      const mpResp = await fetch(SHIPPING_CONFIG.mpEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: result.orderId, ...payload })
+      });
+      if (mpResp.ok) {
+        const mpData = await mpResp.json();
+        if (mpData && mpData.ok && mpData.init_point) {
+          window.location.href = mpData.init_point;
+          return;
+        }
+        if (mpData && mpData.needsConfig) {
+          result.shipmentStatus += " · Mercado Pago listo para activar (falta MERCADOPAGO_ACCESS_TOKEN en Vercel)";
+        }
+      }
+    } catch (_) {
+      result.shipmentStatus += " · Mercado Pago disponible al desplegar en Vercel";
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prevText; }
+    }
+    showOrderConfirmationModal(result, payload);
+    return;
+  }
+
+  if (btn) { btn.disabled = false; btn.textContent = prevText; }
+  showOrderConfirmationModal(result, payload);
+
+  if (channel === "whatsapp") {
+    window.open("https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage(result.orderId)), "_blank");
+  } else if (channel === "email") {
+    window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.online`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
+  }
 }
+
+(function checkMercadoPagoReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get("pago");
+  if (!status) return;
+  const folio = params.get("folio") || "";
+  const map = {
+    aprobado: { title: "¡Pago aprobado con Mercado Pago!", msg: `Tu pago fue confirmado correctamente${folio ? ` (Folio: ${folio})` : ""}. Prepararemos tu envío de inmediato.` },
+    pendiente: { title: "Pago pendiente en Mercado Pago", msg: `Tu pago está en proceso de acreditación${folio ? ` (Folio: ${folio})` : ""}. En cuanto se confirme despacharemos tu pedido.` },
+    fallido: { title: "No se pudo completar el pago", msg: "El pago en Mercado Pago fue cancelado o rechazado. Puedes intentarlo nuevamente o confirmar por WhatsApp." }
+  };
+  const info = map[status];
+  if (!info) return;
+  document.getElementById("infoModalBody").innerHTML = `
+    <div class="sp-eyebrow">Mercado Pago · Mercado Libre</div>
+    <h2 style="font-family:var(--serif); font-size:30px; color:var(--emerald); margin:0 0 10px 0;">${info.title}</h2>
+    <p style="font-size:14px; color:var(--ink); margin:0 0 18px 0;">${info.msg}</p>
+    <button type="button" class="sp-btn-primary" onclick="closeInfoModal()">Entendido</button>
+  `;
+  document.getElementById("infoBackdrop").classList.add("is-open");
+  window.history.replaceState({}, document.title, window.location.pathname);
+})();
 
 function toggleCart(open) {
   document.getElementById("cartBackdrop").classList.toggle("is-open", open);
