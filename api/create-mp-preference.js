@@ -61,6 +61,7 @@ export default async function handler(req, res) {
         }
       },
       external_reference: orderId || `SP-${Date.now()}`,
+      notification_url: `${siteUrl}/api/mp-webhook`,
       back_urls: {
         success: `${siteUrl}/?pago=aprobado&folio=${encodeURIComponent(orderId || "")}`,
         pending: `${siteUrl}/?pago=pendiente&folio=${encodeURIComponent(orderId || "")}`,
