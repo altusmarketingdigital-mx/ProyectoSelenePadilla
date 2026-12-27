@@ -659,26 +659,6 @@
   .sp-ship-input.is-invalid { border-color: #C0392B; background: #FFF6F5; }
   .sp-ship-error { font-size: 12px; color: #C0392B; font-weight: 600; display: none; margin-top: 4px; }
   .sp-ship-error.is-visible { display: block; }
-  .sp-btn-mp {
-    width: 100%;
-    height: 44px;
-    border: none;
-    border-radius: 999px;
-    background: #009EE3;
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: background 0.2s, transform 0.15s;
-    margin-bottom: 8px;
-  }
-  .sp-btn-mp:hover { background: #0082BC; transform: translateY(-1px); }
-  .sp-btn-mp:disabled { opacity: 0.65; cursor: wait; }
 
   /* ================== CART DRAWER & MODALS ================== */
   .sp-backdrop {
@@ -1129,20 +1109,15 @@
             <strong id="cartTotal" style="color:var(--emerald); font-size:18px;">$0.00 MXN</strong>
           </div>
         </div>
-        <button id="mpPayBtn" type="button" class="sp-btn-mp" onclick="confirmAndCreateShipment('mercadopago')">
-          💳 Pagar con Mercado Pago (Mercado Libre)
+        <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px 0; text-align:center;">
+          Pago únicamente vía <strong>transferencia bancaria</strong> · Seguimiento por WhatsApp
+        </p>
+        <button id="confirmOrderBtn" type="button" class="sp-btn-primary" style="width:100%; margin-bottom:8px;" onclick="confirmAndCreateShipment('whatsapp')">
+          💬 Confirmar pedido por WhatsApp →
         </button>
-        <button id="confirmOrderBtn" type="button" class="sp-btn-primary" style="width:100%; margin-bottom:8px;" onclick="confirmAndCreateShipment('confirm')">
-          ✓ Confirmar pedido y generar envío
+        <button type="button" class="sp-btn-secondary" style="width:100%; height:38px; font-size:12px;" onclick="confirmAndCreateShipment('email')">
+          ✉️ Enviar copia por Correo
         </button>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="sp-btn-secondary" style="width:100%; height:38px; font-size:12px;" onclick="confirmAndCreateShipment('whatsapp')">
-            💬 WhatsApp
-          </button>
-          <button type="button" class="sp-btn-secondary" style="width:100%; height:38px; font-size:12px;" onclick="confirmAndCreateShipment('email')">
-            ✉️ Correo
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -1165,8 +1140,7 @@ const SHIPPING_CONFIG = {
   localEta: "Al día siguiente del pedido (entrega local a domicilio, sin guía)",
   nationalFee: 152.22, // Configurable: tarifa base nacional Exprés ($152.22 MXN; DHL zona extendida $251.89 MXN)
   nationalEta: "3 a 5 días hábiles (Todo México)",
-  apiEndpoint: "/api/create-shipment",
-  mpEndpoint: "/api/create-mp-preference"
+  apiEndpoint: "/api/create-shipment"
 };
 
 const PRODUCTS = [
@@ -1500,7 +1474,7 @@ function buildOrderMessage(orderId = "") {
   const c = payload.customer;
   const refLine = orderId ? `Folio de pedido: ${orderId}\n\n` : "";
 
-  return `Hola Selene, acabo de confirmar mi pedido en selenepadilla.online:\n\n${refLine}${lines.join("\n")}\n\nSubtotal: ${fmtMoney(payload.totals.subtotal)} MXN\nEnvío: ${shipLabel}\nTotal estimado: ${fmtMoney(payload.totals.total)} MXN\n\nDatos de envío:\n• Nombre: ${c.name}\n• Teléfono: ${c.phone}\n• Correo: ${c.email}\n• Dirección: ${c.street}, Col. ${c.colony}, ${c.cityState}, C.P. ${c.cp}\n• Referencias: ${c.notes}\n• Modalidad: ${payload.shipping.zone} (${payload.shipping.eta})`;
+  return `Hola Selene, acabo de confirmar mi pedido en selenepadilla.online:\n\n${refLine}${lines.join("\n")}\n\nSubtotal: ${fmtMoney(payload.totals.subtotal)} MXN\nEnvío: ${shipLabel}\nTotal estimado: ${fmtMoney(payload.totals.total)} MXN\nMétodo de pago: Transferencia bancaria\n\nDatos de envío:\n• Nombre: ${c.name}\n• Teléfono: ${c.phone}\n• Correo: ${c.email}\n• Dirección: ${c.street}, Col. ${c.colony}, ${c.cityState}, C.P. ${c.cp}\n• Referencias: ${c.notes}\n• Modalidad: ${payload.shipping.zone} (${payload.shipping.eta})\n\n¿Me compartes los datos bancarios para realizar la transferencia y enviarte el comprobante?`;
 }
 
 function showOrderConfirmationModal(result, payload) {
@@ -1513,6 +1487,9 @@ function showOrderConfirmationModal(result, payload) {
     <h2 style="font-family:var(--serif); font-size:30px; color:var(--emerald); margin:0 0 8px 0;">¡Gracias, ${payload.customer.name}!</h2>
     <p style="font-size:13.5px; color:var(--muted); margin:0 0 14px 0;">
       Folio: <strong style="color:var(--emerald);">${result.orderId}</strong> · ${result.shipmentStatus}
+    </p>
+    <p style="font-size:13px; background:#FFFBF0; border:1px solid var(--gold-soft); border-radius:10px; padding:10px 12px; margin:0 0 14px 0; color:var(--ink);">
+      <strong>Pago vía transferencia bancaria:</strong> continúa por WhatsApp para recibir los datos bancarios, enviar tu comprobante y dar seguimiento a tu envío.
     </p>
     <div style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:14px; font-size:13.5px;">
       <strong style="color:var(--emerald); display:block; margin-bottom:6px;">Resumen de envío</strong>
@@ -1539,13 +1516,11 @@ async function confirmAndCreateShipment(channel) {
   }
   if (!validateShippingForm()) return;
 
-  const btn = channel === "mercadopago"
-    ? document.getElementById("mpPayBtn")
-    : document.getElementById("confirmOrderBtn");
+  const btn = document.getElementById("confirmOrderBtn");
   const prevText = btn ? btn.textContent : "";
   if (btn) {
     btn.disabled = true;
-    btn.textContent = channel === "mercadopago" ? "Conectando con Mercado Pago..." : "Procesando envío...";
+    btn.textContent = "Procesando pedido...";
   }
 
   const payload = getOrderPayload();
@@ -1569,35 +1544,10 @@ async function confirmAndCreateShipment(channel) {
     }
   } catch (_) {
     // En vista previa local estática (sin Vercel Functions) continúa con el folio generado
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = prevText; }
   }
 
-  if (channel === "mercadopago") {
-    try {
-      const mpResp = await fetch(SHIPPING_CONFIG.mpEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: result.orderId, ...payload })
-      });
-      if (mpResp.ok) {
-        const mpData = await mpResp.json();
-        if (mpData && mpData.ok && mpData.init_point) {
-          window.location.href = mpData.init_point;
-          return;
-        }
-        if (mpData && mpData.needsConfig) {
-          result.shipmentStatus += " · Mercado Pago listo para activar (falta MERCADOPAGO_ACCESS_TOKEN en Vercel)";
-        }
-      }
-    } catch (_) {
-      result.shipmentStatus += " · Mercado Pago disponible al desplegar en Vercel";
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = prevText; }
-    }
-    showOrderConfirmationModal(result, payload);
-    return;
-  }
-
-  if (btn) { btn.disabled = false; btn.textContent = prevText; }
   showOrderConfirmationModal(result, payload);
 
   if (channel === "whatsapp") {
@@ -1606,28 +1556,6 @@ async function confirmAndCreateShipment(channel) {
     window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.online`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
   }
 }
-
-(function checkMercadoPagoReturn() {
-  const params = new URLSearchParams(window.location.search);
-  const status = params.get("pago");
-  if (!status) return;
-  const folio = params.get("folio") || "";
-  const map = {
-    aprobado: { title: "¡Pago aprobado con Mercado Pago!", msg: `Tu pago fue confirmado correctamente${folio ? ` (Folio: ${folio})` : ""}. Prepararemos tu envío de inmediato.` },
-    pendiente: { title: "Pago pendiente en Mercado Pago", msg: `Tu pago está en proceso de acreditación${folio ? ` (Folio: ${folio})` : ""}. En cuanto se confirme despacharemos tu pedido.` },
-    fallido: { title: "No se pudo completar el pago", msg: "El pago en Mercado Pago fue cancelado o rechazado. Puedes intentarlo nuevamente o confirmar por WhatsApp." }
-  };
-  const info = map[status];
-  if (!info) return;
-  document.getElementById("infoModalBody").innerHTML = `
-    <div class="sp-eyebrow">Mercado Pago · Mercado Libre</div>
-    <h2 style="font-family:var(--serif); font-size:30px; color:var(--emerald); margin:0 0 10px 0;">${info.title}</h2>
-    <p style="font-size:14px; color:var(--ink); margin:0 0 18px 0;">${info.msg}</p>
-    <button type="button" class="sp-btn-primary" onclick="closeInfoModal()">Entendido</button>
-  `;
-  document.getElementById("infoBackdrop").classList.add("is-open");
-  window.history.replaceState({}, document.title, window.location.pathname);
-})();
 
 function toggleCart(open) {
   document.getElementById("cartBackdrop").classList.toggle("is-open", open);
