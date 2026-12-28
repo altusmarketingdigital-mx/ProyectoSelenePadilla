@@ -8,8 +8,10 @@
  *   - WHAPI_BASE_URL: (Opcional) Por defecto https://gate.whapi.cloud
  */
 
+const processedIds = new Set();
+
 const SYSTEM_PROMPT = `Eres el asistente virtual oficial de Selene Padilla (selenepadilla.online), tienda mexicana de suplementación natural a base de raíz de tejocote, espirulina, moringa, neem y minerales.
-Responde siempre en español, con tono cálido, claro, breve y profesional (estilo WhatsApp, sin textos demasiado largos).
+Responde siempre en español, con tono cálido, claro, breve y profesional (estilo WhatsApp, sin textos demasiado largos). Usa solo asterisco simple (*negrita*) para resaltar, nunca doble asterisco (**).
 
 INFORMACIÓN OFICIAL DE LA TIENDA:
 - Titular: María Selene Padilla de la Riva (Chihuahua, Chih., México).
@@ -123,11 +125,28 @@ export default async function handler(req, res) {
   try {
     const payload = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     console.log("[WhatsApp AI] Incoming webhook:", JSON.stringify(payload).slice(0, 500));
+
+    // Ignorar eventos que no sean mensajes nuevos (evita duplicados por updates/statuses)
+    if (payload.event?.type && payload.event.type !== "messages") {
+      return res.status(200).json({ ok: true, ignored: true });
+    }
+    if (payload.event?.event && payload.event.event !== "post") {
+      return res.status(200).json({ ok: true, ignored: true });
+    }
+
     const messages = Array.isArray(payload.messages) ? payload.messages : [];
 
     for (const msg of messages) {
       // Ignorar mensajes enviados por Selene, grupos (@g.us) o mensajes que no sean texto
       if (!msg || msg.from_me) continue;
+      if (msg.id) {
+        if (processedIds.has(msg.id)) continue;
+        processedIds.add(msg.id);
+        if (processedIds.size > 200) {
+          const first = processedIds.values().next().value;
+          processedIds.delete(first);
+        }
+      }
       const chatId = msg.chat_id || msg.from || "";
       if (!chatId || chatId.endsWith("@g.us")) continue;
       if (msg.type !== "text") continue;
