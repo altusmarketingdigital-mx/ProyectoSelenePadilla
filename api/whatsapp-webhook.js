@@ -46,7 +46,7 @@ async function askGemini(userMessage) {
     return "Hola 👋 Gracias por escribir a Selene Padilla. En un momento Selene te atiende personalmente por aquí. También puedes ver el catálogo en https://selenepadilla.online";
   }
 
-  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  const models = ["gemini-3.8-flash", "gemini-2.5-flash"];
   let lastError = "";
   for (const model of models) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
