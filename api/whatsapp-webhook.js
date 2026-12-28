@@ -46,31 +46,42 @@ async function askGemini(userMessage) {
     return "Hola 👋 Gracias por escribir a Selene Padilla. En un momento Selene te atiende personalmente por aquí. También puedes ver el catálogo en https://selenepadilla.online";
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const resp = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ role: "user", parts: [{ text: userMessage }] }],
-      generationConfig: { temperature: 0.4, maxOutputTokens: 450 }
-    })
-  });
+  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  let lastError = "";
+  for (const model of models) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: userMessage }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 450 }
+      })
+    });
 
-  if (!resp.ok) {
-    throw new Error(`Gemini HTTP ${resp.status}`);
+    if (resp.ok) {
+      const data = await resp.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (reply) return reply;
+    } else {
+      const errText = await resp.text().catch(() => "");
+      lastError = `${model} HTTP ${resp.status}: ${errText.slice(0, 200)}`;
+      console.error("[WhatsApp AI] Gemini error:", lastError);
+    }
   }
-  const data = await resp.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  return reply || "Hola 👋 Gracias por escribir a Selene Padilla. En un momento te respondemos personalmente.";
+  throw new Error(lastError || "Gemini failed");
 }
 
 async function sendWhapiMessage(to, body) {
   const token = process.env.WHAPI_TOKEN;
-  if (!token) return;
+  if (!token) return { ok: false, error: "Missing WHAPI_TOKEN" };
 
   const baseUrl = (process.env.WHAPI_BASE_URL || "https://gate.whapi.cloud").replace(/\/$/, "");
-  await fetch(`${baseUrl}/messages/text`, {
+  const resp = await fetch(`${baseUrl}/messages/text`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -79,11 +90,24 @@ async function sendWhapiMessage(to, body) {
     },
     body: JSON.stringify({ to, body })
   });
+  const text = await resp.text().catch(() => "");
+  if (!resp.ok) {
+    console.error("[WhatsApp AI] Whapi send error:", resp.status, text.slice(0, 300));
+  }
+  return { ok: resp.ok, status: resp.status, body: text.slice(0, 200) };
 }
 
 export default async function handler(req, res) {
-  // Verificación rápida de estado en navegador
+  // Verificación rápida de estado en navegador (y prueba de Gemini con ?test=1)
   if (req.method === "GET") {
+    if (req.query?.test === "1") {
+      try {
+        const reply = await askGemini("¿Cuánto cuesta la cápsula y cuánto sale el envío?");
+        return res.status(200).json({ ok: true, geminiTest: reply });
+      } catch (e) {
+        return res.status(200).json({ ok: false, geminiError: String(e?.message || e) });
+      }
+    }
     return res.status(200).json({
       ok: true,
       service: "WhatsApp AI Webhook (Whapi.cloud + Gemini)",
@@ -98,12 +122,13 @@ export default async function handler(req, res) {
 
   try {
     const payload = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    console.log("[WhatsApp AI] Incoming webhook:", JSON.stringify(payload).slice(0, 500));
     const messages = Array.isArray(payload.messages) ? payload.messages : [];
 
     for (const msg of messages) {
       // Ignorar mensajes enviados por Selene, grupos (@g.us) o mensajes que no sean texto
       if (!msg || msg.from_me) continue;
-      const chatId = msg.chat_id || "";
+      const chatId = msg.chat_id || msg.from || "";
       if (!chatId || chatId.endsWith("@g.us")) continue;
       if (msg.type !== "text") continue;
 
@@ -111,11 +136,13 @@ export default async function handler(req, res) {
       if (!userText) continue;
 
       const aiReply = await askGemini(userText);
-      await sendWhapiMessage(chatId, aiReply);
+      const sendRes = await sendWhapiMessage(chatId, aiReply);
+      console.log("[WhatsApp AI] Replied to", chatId, sendRes.status);
     }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
-    return res.status(200).json({ ok: false, error: "Error procesando mensaje de Whapi" });
+    console.error("[WhatsApp AI] Handler error:", err?.message || err);
+    return res.status(200).json({ ok: false, error: String(err?.message || "Error procesando mensaje") });
   }
 }
