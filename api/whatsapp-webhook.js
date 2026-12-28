@@ -78,6 +78,26 @@ async function askGemini(userMessage) {
   throw new Error(lastError || "Gemini failed");
 }
 
+async function alreadyRepliedRecently(chatId, msgTimestamp) {
+  const token = process.env.WHAPI_TOKEN;
+  if (!token) return false;
+  try {
+    const baseUrl = (process.env.WHAPI_BASE_URL || "https://gate.whapi.cloud").replace(/\/$/, "");
+    const resp = await fetch(`${baseUrl}/messages/list/${encodeURIComponent(chatId)}?count=3`, {
+      headers: { Accept: "application/json", Authorization: `Bearer ${token}` }
+    });
+    if (!resp.ok) return false;
+    const data = await resp.json();
+    const recent = Array.isArray(data?.messages) ? data.messages : [];
+    const nowSec = Math.floor(Date.now() / 1000);
+    return recent.some(m =>
+      m && m.from_me && ((msgTimestamp && m.timestamp >= msgTimestamp) || (nowSec - (m.timestamp || 0) <= 15))
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 async function sendWhapiMessage(to, body) {
   const token = process.env.WHAPI_TOKEN;
   if (!token) return { ok: false, error: "Missing WHAPI_TOKEN" };
@@ -155,6 +175,13 @@ export default async function handler(req, res) {
       if (!userText) continue;
 
       const aiReply = await askGemini(userText);
+
+      // Verificación real contra Whapi (funciona incluso con múltiples instancias concurrentes en Vercel)
+      if (await alreadyRepliedRecently(chatId, msg.timestamp)) {
+        console.log("[WhatsApp AI] Skipping duplicate reply for", chatId);
+        continue;
+      }
+
       const sendRes = await sendWhapiMessage(chatId, aiReply);
       console.log("[WhatsApp AI] Replied to", chatId, sendRes.status);
     }
