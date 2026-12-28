@@ -585,11 +585,11 @@
     color: #9EB5AB;
   }
 
-  /* ================== FLOATING WHATSAPP (COORDINADO CON TIDIO) ================== */
+  /* ================== FLOATING WHATSAPP (IZQUIERDA, SIN ENCIMARSE CON TIDIO) ================== */
   .sp-wa-float {
     position: fixed;
-    right: 20px;
-    bottom: 92px;
+    left: 20px;
+    bottom: 20px;
     z-index: 600;
     background: var(--emerald);
     color: var(--white);
@@ -747,7 +747,7 @@
     .sp-testi-grid, .sp-footer-inner, .sp-modal-grid { grid-template-columns: 1fr; }
     .sp-footer { padding-bottom: 110px; }
     .sp-footer-bottom { padding-right: 0; }
-    .sp-wa-float { right: 14px; bottom: 84px; padding: 8px 13px; font-size: 12px; }
+    .sp-wa-float { left: 14px; right: auto; bottom: 14px; padding: 8px 13px; font-size: 12px; }
   }
 </style>
 </head>
@@ -1138,14 +1138,14 @@ const SHIPPING_CONFIG = {
   localCpMax: 31699,
   localFee: 0,
   localEta: "Al día siguiente del pedido (entrega local a domicilio, sin guía)",
-  nationalFee: 152.22, // Configurable: tarifa base nacional Exprés ($152.22 MXN; DHL zona extendida $251.89 MXN)
+  nationalFee: 100, // Tarifa fija de envío nacional para el cliente ($100 MXN; Selene absorbe $52.22 de la guía Exprés de $152.22)
   nationalEta: "3 a 5 días hábiles (Todo México)",
   apiEndpoint: "/api/create-shipment"
 };
 
 const PRODUCTS = [
-  { id: 71, title: "CÁPSULA", reg: 1285, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "CÁPSULA ELV Control es un suplemento natural diseñado para apoyar un estilo de vida saludable y mantener equilibrio y bienestar diario.", desc: "Suplemento natural diseñado para apoyar un estilo de vida saludable. Ingredientes: Raíz de tejocote, Alga espirulina y Nopal. Modo de uso: 1 cápsula al día después del alimento más abundante.", img: "images/prod-71.webp" },
-  { id: 146, title: "TABLETA", reg: 1240, sale: 1050, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Tableta de raíz de tejocote combinada con hoja de sen y su extracto herbal para acompañar tu equilibrio interno.", desc: "Mezcla de raíz de tejocote y hoja de sen que acompaña tu bienestar y rutina diaria. Modo de uso: 1 tableta al día después de tu alimento más fuerte.", img: "images/prod-146.webp" },
+  { id: 71, title: "CÁPSULA", reg: 1285, sale: 950, cats: ["individuales", "raiz-de-tejocote"], excerpt: "CÁPSULA ELV Control es un suplemento natural diseñado para apoyar un estilo de vida saludable y mantener equilibrio y bienestar diario.", desc: "Suplemento natural diseñado para apoyar un estilo de vida saludable. Ingredientes: Raíz de tejocote, Alga espirulina y Nopal. Modo de uso: 1 cápsula al día después del alimento más abundante.", img: "images/prod-71.webp" },
+  { id: 146, title: "TABLETA", reg: 1240, sale: 950, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Tableta de raíz de tejocote combinada con hoja de sen y su extracto herbal para acompañar tu equilibrio interno.", desc: "Mezcla de raíz de tejocote y hoja de sen que acompaña tu bienestar y rutina diaria. Modo de uso: 1 tableta al día después de tu alimento más fuerte.", img: "images/prod-146.webp" },
   { id: 148, title: "ELV CONTROL +", reg: 1465, sale: 1250, cats: ["individuales", "raiz-de-tejocote"], excerpt: "Fórmula renovada con raíz de tejocote, alga espirulina, té verde, cromo y yodo para tu energía y bienestar.", desc: "La evolución de nuestra cápsula de raíz de tejocote. Combina raíz de tejocote, alga espirulina, té verde, cromo y yodo para acompañar el equilibrio de tu cuerpo de forma integral.", img: "images/prod-148.webp" },
   { id: 162, title: "EAUKALIN", reg: 435, sale: 225, cats: ["complementos"], excerpt: "Alcalinizante iónico de origen mineral con magnesio, sodio, potasio, calcio y cloruro. Rinde hasta 40 litros.", desc: "Potente alcalinizante mineral en gotas que favorece la hidratación, digestión y equilibrio mineral. Modo de uso: Diluir 10 gotas en 1 litro de agua natural diariamente.", img: "images/prod-162.webp" },
   { id: 186, title: "CÁPSULA MORINGA Y NEEM X-GANEEM", reg: 435, sale: 305, cats: ["individuales", "complementos"], excerpt: "Fuente natural de proteínas, vitaminas del complejo B, antioxidantes Omega y fitonutrientes con Moringa y Neem.", desc: "Aporta vitaminas, minerales y antioxidantes que refuerzan defensas, favorecen el proceso digestivo e incrementan tu energía. Modo de uso: 2 cápsulas después de desayunar.", img: "images/prod-186.webp" },
@@ -1156,7 +1156,7 @@ const PRODUCTS = [
   { id: 235, title: "KIT COMPLETO ELV CONTROL PLUS", reg: 2270, sale: 2045, cats: ["kits-aceleradores"], excerpt: "Nuestra línea avanzada ELV Control+ junto con X-Ganeem y Eaukalin para ~3 meses de acompañamiento.", desc: "Combina ELV Control+ (tejocote, espirulina, té verde, cromo y yodo), X-Ganeem y Eaukalin. No recomendado en personas con hipertiroidismo o tiroiditis.", img: "images/prod-235.webp" },
   { id: 237, title: "ELV CONTROL KIT SENCILLO", reg: 1860, sale: 1701, cats: ["kits-aceleradores"], excerpt: "Fórmula actualizada ELV Control+ combinada para impulsar tu energía, metabolismo y vitalidad diaria.", desc: "Fórmula avanzada con raíz de tejocote, alga espirulina, té verde y cromo para acompañar el equilibrio integral de tu organismo.", img: "images/prod-237.webp" },
   { id: 424, title: "KIT RAÍZ DE TEJOCOTE ORIGINAL", reg: 3120, sale: 2850, cats: ["kits-aceleradores", "raiz-de-tejocote"], excerpt: "Tratamiento continuo de 9 meses con Raíz de Tejocote Original para quienes buscan constancia y mayor ahorro.", desc: "Kit de 9 meses diseñado para acompañarte durante un proceso continuo con la Raíz de Tejocote Original y hábitos saludables.", img: "images/prod-424.webp" },
-  { id: 425, title: "ELV ALI OTEC", reg: 1238, sale: 1050, cats: ["individuales"], excerpt: "90 microdosis del corazón de raíz de tejocote (Crataegus mexicana), fuente natural de vitamina C y pectina.", desc: "Cada frasco contiene 90 microdosis suficientes para aproximadamente 3 meses de uso continuo apoyando el control de talla natural.", img: "images/prod-425.webp" },
+  { id: 425, title: "ELV ALI OTEC", reg: 1238, sale: 950, cats: ["individuales"], excerpt: "90 microdosis del corazón de raíz de tejocote (Crataegus mexicana), fuente natural de vitamina C y pectina.", desc: "Cada frasco contiene 90 microdosis suficientes para aproximadamente 3 meses de uso continuo apoyando el control de talla natural.", img: "images/prod-425.webp" },
   { id: 475, title: "KIT SENCILLO DE RAÍZ DE TEJOCOTE", reg: 1520, sale: 1385, cats: ["raiz-de-tejocote"], excerpt: "Complementos X-Ganeem y Eaukalin para 1 mes más Raíz de Tejocote para tratamiento de 3 meses.", desc: "Paquete práctico que combina raíz de tejocote, moringa/neem y minerales iónicos para apoyar tu bienestar durante el proceso.", img: "images/prod-475.webp" },
   { id: 478, title: "RAÍZ DE TEJOCOTE – KIT PARA 9 MESES", reg: 3123, sale: 2850, cats: ["raiz-de-tejocote"], excerpt: "Tratamiento completo de 9 meses en cápsula original con raíz de tejocote, espirulina y fibra de nopal.", desc: "Un compromiso contigo y con tu bienestar natural: 9 meses de acompañamiento constante con la fórmula original de cápsula.", img: "images/prod-478.webp" },
   { id: 480, title: "KIT CÁPSULA", reg: 1845, sale: 1510, cats: ["raiz-de-tejocote"], excerpt: "Paquete equilibrado en cápsulas de raíz de tejocote junto con X-Ganeem y gotas minerales Eaukalin.", desc: "Combina cápsula de raíz de tejocote, moringa y neem (X-Ganeem) y minerales Eaukalin para una rutina diaria completa.", img: "images/prod-480.webp" },
@@ -1568,5 +1568,7 @@ function toggleMobileMenu() {
 renderProducts();
 updateCartUI();
 </script>
+<!-- Asistente IA Tidio (Lyro AI) -->
+<script src="https://code.tidio.co/7yt4qpiqnhqwa0qqc2dv6ulzysqukkns.js" async></script>
 </body>
 </html>
