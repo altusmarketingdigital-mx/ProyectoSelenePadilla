@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Selene Padilla — Suplementación Natural y Bienestar Botánico</title>
 <meta name="description" content="Tienda oficial de Selene Padilla: suplementos botánicos originales a base de raíz de tejocote, espirulina y moringa en México. Entrega al día siguiente en Chihuahua capital y envíos a todo México.">
-<link rel="canonical" href="https://selenepadilla.online/">
+<link rel="canonical" href="https://selenepadilla.com.mx/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://selenepadilla.online/">
+<meta property="og:url" content="https://selenepadilla.com.mx/">
 <meta property="og:site_name" content="Selene Padilla — Bienestar Botánico">
 <meta property="og:title" content="Selene Padilla — Suplementación Natural y Bienestar Botánico">
 <meta property="og:description" content="Fórmulas botánicas originales a base de raíz de tejocote, espirulina y moringa. Entrega local en Chihuahua capital y envíos seguros a todo México.">
-<meta property="og:image" content="https://selenepadilla.online/images/hero-elv-plus.webp">
+<meta property="og:image" content="https://selenepadilla.com.mx/images/hero-elv-plus.webp">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Selene Padilla — Suplementación Natural y Bienestar Botánico">
 <meta name="twitter:description" content="Suplementos botánicos originales con entrega local en Chihuahua capital y envíos a todo México.">
-<meta name="twitter:image" content="https://selenepadilla.online/images/hero-elv-plus.webp">
+<meta name="twitter:image" content="https://selenepadilla.com.mx/images/hero-elv-plus.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Selene Padilla",
-  "url": "https://selenepadilla.online",
+  "url": "https://selenepadilla.com.mx",
   "description": "Suplementación natural a base de raíz de tejocote y fórmulas botánicas en México.",
   "sameAs": [
     "https://www.facebook.com/share/1CMiK9CV6m/?mibextid=wwXIfr",
@@ -1474,13 +1474,13 @@ function buildOrderMessage(orderId = "") {
   const c = payload.customer;
   const refLine = orderId ? `Folio de pedido: ${orderId}\n\n` : "";
 
-  return `Hola Selene, acabo de confirmar mi pedido en selenepadilla.online:\n\n${refLine}${lines.join("\n")}\n\nSubtotal: ${fmtMoney(payload.totals.subtotal)} MXN\nEnvío: ${shipLabel}\nTotal estimado: ${fmtMoney(payload.totals.total)} MXN\nMétodo de pago: Transferencia bancaria\n\nDatos de envío:\n• Nombre: ${c.name}\n• Teléfono: ${c.phone}\n• Correo: ${c.email}\n• Dirección: ${c.street}, Col. ${c.colony}, ${c.cityState}, C.P. ${c.cp}\n• Referencias: ${c.notes}\n• Modalidad: ${payload.shipping.zone} (${payload.shipping.eta})\n\n¿Me compartes los datos bancarios para realizar la transferencia y enviarte el comprobante?`;
+  return `Hola Selene, acabo de confirmar mi pedido en selenepadilla.com.mx:\n\n${refLine}${lines.join("\n")}\n\nSubtotal: ${fmtMoney(payload.totals.subtotal)} MXN\nEnvío: ${shipLabel}\nTotal estimado: ${fmtMoney(payload.totals.total)} MXN\nMétodo de pago: Transferencia bancaria\n\nDatos de envío:\n• Nombre: ${c.name}\n• Teléfono: ${c.phone}\n• Correo: ${c.email}\n• Dirección: ${c.street}, Col. ${c.colony}, ${c.cityState}, C.P. ${c.cp}\n• Referencias: ${c.notes}\n• Modalidad: ${payload.shipping.zone} (${payload.shipping.eta})\n\n¿Me compartes los datos bancarios para realizar la transferencia y enviarte el comprobante?`;
 }
 
 function showOrderConfirmationModal(result, payload) {
   const shipLabel = payload.totals.shippingCost === 0 ? "GRATIS" : `${fmtMoney(payload.totals.shippingCost)} MXN`;
   const waUrl = "https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage(result.orderId));
-  const mailUrl = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.online`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
+  const mailUrl = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.com.mx`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
 
   document.getElementById("infoModalBody").innerHTML = `
     <div class="sp-eyebrow">Pedido Confirmado</div>
@@ -1553,7 +1553,7 @@ async function confirmAndCreateShipment(channel) {
   if (channel === "whatsapp") {
     window.open("https://api.whatsapp.com/send?phone=+526142417446&text=" + encodeURIComponent(buildOrderMessage(result.orderId)), "_blank");
   } else if (channel === "email") {
-    window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.online`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
+    window.location.href = "mailto:selenepadillacuu@gmail.com?subject=" + encodeURIComponent(`Pedido ${result.orderId} — selenepadilla.com.mx`) + "&body=" + encodeURIComponent(buildOrderMessage(result.orderId));
   }
 }
 
