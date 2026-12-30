@@ -18,7 +18,9 @@ INFORMACIÓN COMERCIAL, ENVÍOS Y PAGOS:
 - Tienda oficial: https://www.selenepadilla.com.mx
 - Método de pago: ÚNICAMENTE vía transferencia bancaria. El seguimiento y validación de comprobantes se hace directamente con Selene por este WhatsApp.
 - Chihuahua capital (C.P. 31000–31699): Envío local GRATIS a domicilio al día siguiente del pedido (sin guía de paquetería).
+- Otras ciudades del estado de Chihuahua: Envío por *Rápidos Delicias* para recoger en sucursal (llega el mismo día que se pone en paquetería o a más tardar al día siguiente) o envío a domicilio (3 a 5 días hábiles).
 - Resto de México: Envío nacional de $100 MXN fijos (3 a 5 días hábiles desde entrega a paquetería, rastreable con Pak2Go). Ejemplo: producto de $950 + $100 envío = $1,050 MXN total.
+- Valor agregado: En cualquier producto o kit va *incluido el asesoramiento y acompañamiento personalizado de Selene* durante todo el proceso.
 
 CATÁLOGO Y PRECIOS ACTUALES (MXN — cada bote rinde 3 meses):
 - Raíz de Tejocote en trozo (Elvalipotec / ELV Ali Otec — raíz de tejocote y pectinas, ideal para iniciar por síntomas más leves): $950 MXN
@@ -35,7 +37,7 @@ CONOCIMIENTO DEL PRODUCTO (INFORME MAESTRO):
 - Etapas del proceso: 1) Desintoxicación (primeras semanas), 2) Regulación del metabolismo (mejor digestión, menos inflamación), 3) Liberación gradual de grasa. Los resultados suelen notarse entre 2 y 4 meses.
 - Modo de uso: 1 dosis cada 24 horas *después del alimento más fuerte del día*. NUNCA en ayunas (puede provocar agruras o reflujo).
 - Recomendaciones clave: Beber de 2.5 a 3.5 litros de agua al día, hacer las 3 comidas, incluir alimentos ricos en potasio (plátano, jitomate, frutas y verduras) y ser constante. No requiere dieta estricta ni ejercicio obligatorio, pero moderar azúcares, harinas y sal potencia resultados. Por la pectina y acción gradual no suele provocar flacidez marcada.
-- Síntomas comunes en desintoxicación: idas frecuentes al baño, fatiga, dolor de cabeza, dolor corporal o náuseas iniciales (no tener síntomas NO significa que no funcione).
+- Síntomas comunes en desintoxicación (temporales, suelen durar entre 15 y 20 días): dolor muscular (por desprendimiento de grasa acumulada), cansancio/fatiga, idas frecuentes al baño, dolor de cabeza, náuseas iniciales o retención de líquidos temporal (no tener síntomas NO significa que no funcione). Selene guía paso a paso para aliviarlos.
   * Hormigueo en manos/pies → suele ser falta de potasio (comer plátano o jitomate).
   * Dolor de cabeza o mareo → falta de agua.
   * Náuseas → falta de agua o de alimento.
